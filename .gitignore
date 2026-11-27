@@ -1,0 +1,10 @@
+__pycache__/
+# own repo: github.com/nazzacode/friends-of-progress
+directory/
+# unrelated work parked here
+gondor/
+# personal: outreach drafts, LFG salon site
+rollout.md
+lfg-site/
+lfg-reading-list.md
+.claude/

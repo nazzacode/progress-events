@@ -1,0 +1,230 @@
+{
+ "target": "cal-k3qM1gNsf1l2SJ1",
+ "tags": {
+  "London": "red",
+  "UK": "blue",
+  "International": "green",
+  "Online": "purple"
+ },
+ "match": "progress|growth|abundan|yimby|housing|planning|nuclear|energy|infrastructure|state capacity|anglofutur|buil[dt]|industrial|productivity|fertility|political|policy|parliament|westminster",
+ "site_match": "econom|budget|statement|living standards|wage|tax|cities|homes|housing|transport|science|technolog|\\bAI\\b|artificial intelligence|innovation|net zero|clean power|industrial|regulat|reform|growth|productiv|build|planning|infrastructure|energy|nuclear|state capacity|civil service|government|devolution|mayor",
+ "exclude": "members.only|\\bAGM\\b|christmas party|job fair|careers? (fair|evening)|/podcast|private roundtable|invitation only|invite.only|interest form|postponed|cancelled",
+ "calendars": [
+  {
+   "id": "cal-RrzxAKUyNdOjqXi",
+   "name": "Looking for Growth",
+   "mode": "all"
+  },
+  {
+   "id": "cal-oOcEhpitmO6aEhC",
+   "name": "Adam Smith Institute",
+   "mode": "all"
+  },
+  {
+   "id": "cal-NqImbyjM45jF6ak",
+   "name": "The Entrepreneurs Network",
+   "mode": "all"
+  },
+  {
+   "id": "cal-2iEBWoFAv8aoFKy",
+   "name": "Land Talks",
+   "mode": "all"
+  },
+  {
+   "id": "cal-iZdS606Uxp1ZZGu",
+   "name": "Works in Progress / Stripe Press",
+   "mode": "all"
+  },
+  {
+   "id": "cal-EgC5GglwjXxbf3D",
+   "name": "Centre for British Progress",
+   "mode": "all"
+  },
+  {
+   "id": "cal-SE4VBEDqU1pL24m",
+   "name": "TxP",
+   "mode": "all"
+  },
+  {
+   "id": "cal-BPEgptYSXJ6bqy3",
+   "name": "Londonmaxxing",
+   "mode": "all"
+  },
+  {
+   "id": "cal-jQO0WMoahcZuHdq",
+   "name": "The Greater London Project",
+   "mode": "all"
+  },
+  {
+   "id": "cal-QGA64t00282Rc2u",
+   "name": "Roots of Progress Institute",
+   "mode": "all"
+  },
+  {
+   "id": "cal-pZQLLlsNIH5dRy4",
+   "name": "Progress Ireland",
+   "mode": "all"
+  },
+  {
+   "id": "cal-KUFO2yscrfWr7RV",
+   "name": "Build Canada",
+   "mode": "all"
+  },
+  {
+   "id": "cal-O0do167PaCVO4yX",
+   "name": "Abundance Institute",
+   "mode": "all"
+  },
+  {
+   "id": "cal-k66x9eGPwYoDS9L",
+   "name": "Effective Accelerationism",
+   "mode": "all"
+  },
+  {
+   "id": "cal-eWAWeVYRjZS0JSh",
+   "name": "Renaissance Philanthropy",
+   "mode": "all"
+  },
+  {
+   "id": "cal-q8gsfXqUMvFaFmE",
+   "name": "Foresight Institute",
+   "mode": "match"
+  },
+  {
+   "id": "cal-WGvTrmNL8OxL5Tw",
+   "name": "Newspeak House",
+   "mode": "match"
+  },
+  {
+   "id": "cal-2z1hnHaEqoXRsNr",
+   "name": "london calling",
+   "mode": "all"
+  },
+  {
+   "id": "cal-hc4YzSVVoO1qpxP",
+   "name": "SoTA",
+   "mode": "all"
+  },
+  {
+   "id": "cal-jePkEWbp9h3docL",
+   "name": "Abundance London (Future of London)",
+   "mode": "all"
+  },
+  {
+   "id": "cal-yBL4gFqKp8Tsmcs",
+   "name": "Labour Growth Group",
+   "mode": "all"
+  },
+  {
+   "id": "cal-9BC46CcbhZPajam",
+   "name": "Knowledge Quarter",
+   "mode": "match"
+  },
+  {
+   "id": "cal-IJ3fnuoMNVsqmZD",
+   "name": "London New Liberals (CNL)",
+   "mode": "all",
+   "uk_only": true
+  },
+  {
+   "id": "cal-eP031AKL1RBuO3j",
+   "name": "Future: UK (incl. Forest City)",
+   "mode": "all"
+  }
+ ],
+ "external": [
+  {
+   "name": "Building Abundance: How Britain can flourish in the age of AI",
+   "host": "Works in Progress × LSE",
+   "url": "https://www.lse.ac.uk/law/events/public/building-abundance-how-britain-can-flourish-in-the-age-of-ai",
+   "start_at": "2026-12-03T13:00:00.000Z",
+   "duration": "PT6H30M",
+   "timezone": "Europe/London",
+   "tags": [
+    "London",
+    "UK"
+   ]
+  },
+  {
+   "name": "British progress and the centre-right",
+   "host": "LSE Hayek Programme",
+   "url": "https://www.lse.ac.uk/events/british-progress",
+   "start_at": "2026-12-01T18:30:00.000Z",
+   "duration": "PT1H30M",
+   "timezone": "Europe/London",
+   "tags": [
+    "London",
+    "UK",
+    "Online"
+   ]
+  }
+ ],
+ "sites": [
+  {
+   "name": "London Society",
+   "kind": "ical",
+   "url": "https://londonsociety.org.uk/events/list/?ical=1",
+   "mode": "all"
+  },
+  {
+   "name": "Labour Together",
+   "kind": "page",
+   "url": "https://thinklabour.co.uk/events/",
+   "mode": "all"
+  },
+  {
+   "name": "Labour YIMBY",
+   "kind": "page",
+   "url": "https://www.eventbrite.co.uk/o/labour-yimby-90820311923",
+   "mode": "all"
+  },
+  {
+   "name": "Create Streets",
+   "kind": "page",
+   "url": "https://www.tickettailor.com/events/createstreets",
+   "mode": "all"
+  },
+  {
+   "name": "Resolution Foundation",
+   "kind": "page",
+   "url": "https://www.resolutionfoundation.org/events/",
+   "mode": "all"
+  },
+  {
+   "name": "Centre for Cities",
+   "kind": "page",
+   "url": "https://www.centreforcities.org/events/",
+   "mode": "all"
+  },
+  {
+   "name": "Centre for London",
+   "kind": "page",
+   "url": "https://centreforlondon.org/events/",
+   "mode": "all"
+  },
+  {
+   "name": "Onward",
+   "kind": "page",
+   "url": "https://ukonward.com/events/",
+   "mode": "match"
+  },
+  {
+   "name": "Centre for Policy Studies",
+   "kind": "page",
+   "url": "https://cps.org.uk/events/",
+   "mode": "match"
+  },
+  {
+   "name": "Institute of Economic Affairs",
+   "kind": "page",
+   "url": "https://iea.org.uk/events-and-conferences/",
+   "mode": "match"
+  },
+  {
+   "name": "Civic Future",
+   "kind": "page",
+   "url": "https://civicfuture.org/events/",
+   "mode": "all"
+  }
+ ]
+}
