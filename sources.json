@@ -130,6 +130,11 @@
    "id": "cal-eP031AKL1RBuO3j",
    "name": "Future: UK (incl. Forest City)",
    "mode": "all"
+  },
+  {
+   "id": "cal-4BmpF2n63Zr5MKg",
+   "name": "UnHerd",
+   "mode": "match"
   }
  ],
  "external": [
@@ -230,6 +235,12 @@
    "name": "Prosperity Institute",
    "kind": "page",
    "url": "https://www.prosperity.com/events/",
+   "mode": "match"
+  },
+  {
+   "name": "UnHerd Club",
+   "kind": "page",
+   "url": "https://club.unherd.com/calendar/",
    "mode": "match"
   }
  ]
