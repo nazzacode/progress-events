@@ -135,9 +135,23 @@
    "id": "cal-4BmpF2n63Zr5MKg",
    "name": "UnHerd",
    "mode": "match"
+  },
+  {
+   "id": "cal-hE08AsQ4cybbRaG",
+   "name": "Nation of Artisans",
+   "mode": "all"
   }
  ],
  "external": [
+  {
+   "name": "Nation of Artisans Christmas Drinks",
+   "host": "Nation of Artisans × TxP × UK Dynamism Fund",
+   "url": "https://luma.com/hn9ixc2n",
+   "start_at": "2026-12-17T18:30:00.000Z",
+   "duration": "PT3H30M",
+   "timezone": "Europe/London",
+   "tags": ["London", "UK"]
+  },
   {
    "name": "Building Abundance: How Britain can flourish in the age of AI",
    "host": "Works in Progress × LSE",
