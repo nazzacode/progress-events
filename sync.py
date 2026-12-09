@@ -36,8 +36,9 @@ def main(dry):
     ext = [x for x in found.values() if x["url"] not in have and key(x["name"], x["start_at"]) not in have_k]
     if not dry and (new or ext):
         ids = tag_ids()
-        for x in ext:
-            luma.add_external(CAL, x, [ids[t] for t in x["tags"]])
+        for x in ext:  # one bad event (e.g. Luma refusing a private one) mustn't sink the run
+            try: luma.add_external(CAL, x, [ids[t] for t in x["tags"]])
+            except SystemExit as err: print(f"  ! {x['name'][:50]}: {err}")
         for ls, grp in groupby(new, key=labels):
             evs = [r["id"] for r in grp]
             for i in range(0, len(evs), 10):  # Luma caps a submit at 10 events
