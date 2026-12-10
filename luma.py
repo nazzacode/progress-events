@@ -34,6 +34,8 @@ add_events = lambda cal, event_ids, tag_ids: call("/calendar/submit-event", {
     "platform": "luma", "calendar_api_id": cal, "tag_api_ids": tag_ids, "event_api_ids": event_ids,
     "grant_manage_access": False})
 tag = lambda tag_id, entry_ids: call("/tag/apply", {"tag_api_id": tag_id, "entity_api_ids": entry_ids})  # entry ids = calev-…
+remove_event = lambda cal, entry_id: call("/calendar/admin/remove-event", {  # entry id = calev-…
+    "calendar_api_id": cal, "calendar_event_api_id": entry_id, "message": None, "notify_submitter": False})
 add_external = lambda cal, x, tag_ids: call("/calendar/submit-event", {  # non-Luma or members-only events
     "platform": "external", "calendar_api_id": cal, "name": x["name"], "url": x["url"], "host": x["host"],
     "start_at": x["start_at"], "duration_interval": x["duration"], "timezone": x["timezone"],

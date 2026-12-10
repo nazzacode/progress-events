@@ -8,7 +8,7 @@
  },
  "match": "progress|growth|abundan|yimby|housing|planning|nuclear|energy|infrastructure|state capacity|anglofutur|buil[dt]|industrial|productivity|fertility|political|policy|parliament|westminster",
  "site_match": "econom|budget|statement|living standards|wage|tax|cities|homes|housing|transport|science|technolog|\\bAI\\b|artificial intelligence|innovation|net zero|clean power|industrial|regulat|reform|growth|productiv|build|planning|infrastructure|energy|nuclear|state capacity|civil service|government|devolution|mayor",
- "exclude": "members.only|\\bAGM\\b|christmas party|job fair|careers? (fair|evening)|/podcast|private roundtable|invitation only|invite.only|interest form|postponed|cancelled",
+ "exclude": "members.only|\\bAGM\\b|christmas party|job fair|careers? (fair|evening)|/podcast|private roundtable|invitation only|invite.only|interest form|^dinners - interest$|postponed|cancelled",
  "calendars": [
   {
    "id": "cal-RrzxAKUyNdOjqXi",
