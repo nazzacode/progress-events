@@ -38,7 +38,7 @@ ART = [  # name, title, what it shows. A name with no fresh JPG falls back to v1
     ("hs2_euston", "Euston, with HS2 finished", "The Euston Arch rebuilt in front of a new train hall. First batch."),
     ("pylons", "Pylons across the Fens", "Sculptural pylons running to Ely Cathedral. First batch."),
     ("lower_thames", "Lower Thames Crossing", "The Essex tunnel portal. First batch."),
-    ("new_town", "A new town", "Bird's-eye prospect. First batch."),
+    ("new_town", "A new town", "Bird's-eye prospect, with an electric train at the station."),
     ("townhouses", "New Georgian street, London", "First batch. Rejected: nothing modern in it."),
     ("forth", "A fourth Forth bridge", "First batch. Rejected: the bridge is not pretty."),
     ("smr_castle", "A reactor built like a castle", "First batch. Rejected: does not read as nuclear."),
