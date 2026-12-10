@@ -49,7 +49,7 @@ body = f'''<div style="background:#efede8;padding:24px 8px"><table align="center
 <tr><td style="padding:18px 0 0;font:15px/1.6 {SANS};color:#33353a">Welcome to the first issue of the Progress Events email. Each week I hand-pick a few of the most interesting progress and growth events from the <a href="https://luma.com/progressevents" style="color:{BLUE}">Progress Events calendar</a>, mainly in London, and highlight anything to book early. We've got a good set this week, starting with our very own Christmas drinks on a boat.</td></tr>
 {sh("This week", "12&ndash;18 December") + "".join(map(week, wk)) if wk else ""}
 {sh("Coming up", "Book early") + "".join(map(soon, sn)) if sn else ""}
-<tr><td style="padding:28px 0 0;font:16px/1.5 {SERIF};color:{INK}">I'll be at the Progress Salon on Wednesday. Looking forward to seeing some of you there.<br><br>Nathan</td></tr>
+<tr><td style="padding:28px 0 0;font:16px/1.5 {SERIF};color:{INK}">I'll be at the Progress Salon on Wednesday (I'm running it). Looking forward to seeing some of you there.<br><br>Nathan</td></tr>
 <tr><td style="padding:28px 0 0"><div style="border-top:1px solid {RULE};padding-top:12px;font:11.5px/1.7 {SANS};color:{SOFT}">You're getting this because you follow the Progress Events calendar on Luma.<br>
 <a href="https://luma.com/progressevents" {A}>Full calendar</a> &middot; <a href="https://nazzacode.github.io/friends-of-progress/" {A}>Friends of Progress</a> &middot; To unsubscribe, reply "unsubscribe".</div></td></tr>
 </table></td></tr></table></div>'''
