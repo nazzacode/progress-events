@@ -12,33 +12,39 @@ refs_dir, art, out = map(Path, sys.argv[1:4])
 uri = lambda p: "data:image/jpeg;base64," + base64.b64encode(p.read_bytes()).decode()
 esc = html.escape
 
-ART = [  # name, title, what it shows, flag (known flaw or "")
-    ("forth", "A fourth Forth bridge", "South Queensferry. A new arch rail bridge beside the 1890 cantilevers.", ""),
-    ("hs2_euston", "Euston, with HS2 finished", "The Euston Arch rebuilt in front of a new train hall.", ""),
-    ("reservoir", "A new Welsh reservoir", "A masonry dam in the Elan Valley manner, copper-domed valve tower.", ""),
-    ("pylons", "Pylons across the Fens", "A line of sculptural pylons running to Ely Cathedral.", ""),
-    ("shipyard", "Belfast shipyard", "Samson and Goliath over a new hull at Harland and Wolff.", ""),
-    ("townhouses", "New Georgian street, London", "Modern townhouses closing on the dome of St Paul's.", ""),
-    ("datacentre", "A data centre on the Thames", "Brick arcade and water garden in Docklands, Canary Wharf behind.", ""),
-    ("leeds_tram", "A tram for Leeds", "On grassed track past Leeds Town Hall.", ""),
-    ("heathrow", "Heathrow's third runway", "Take-off over a new terminal, Windsor Castle on the horizon.", ""),
-    ("spaceport", "SaxaVord Spaceport, Shetland", "A rocket on the cliffs of Unst, Muckle Flugga lighthouse offshore.", ""),
-    ("lower_thames", "Lower Thames Crossing", "The Essex tunnel portal, Tilbury and the Dartford bridge beyond.", ""),
-    ("smr_castle", "A reactor built like a castle", "Small modular reactor at Wylfa, Anglesey, Snowdonia behind.", "Too medieval. A plainer, modern version is queued."),
-    ("new_town", "A new town", "Bird's-eye prospect: station, avenue, market square, crescent.", "The train came out as a steam engine. A redo is queued."),
-    ("cambridge_labs", "New labs on the Backs, Cambridge", "A laboratory court along the Cam, King's College Chapel behind.", "Edges came out ragged on the left. A redo is queued."),
-    ("smr_castle2", "A reactor built like a castle, ornamented", "Same site. Classical ornament carried out in stone, steel and glass.", ""),
-    ("mansion_blocks", "Ten-storey mansion blocks", "A new London avenue in the St John's Wood and Upper West Side manner.", ""),
-    ("leader", "Statesman and engineer over the plans", "Present day, in a glass and steel room, a shipyard beyond.", ""),
-    ("gibraltar", "Techno Gibraltar", "A new city of towers round the foot of the Rock.", ""),
-    ("sky_edinburgh", "Edinburgh skyline", "From Calton Hill, new towers beyond the castle.", ""),
-    ("sky_liverpool", "Liverpool skyline", "The Three Graces from the Mersey, new towers along the docks.", ""),
-    ("sky_newcastle", "Newcastle skyline", "The Tyne Bridge from the quayside.", ""),
-    ("sky_manchester", "Manchester skyline", "From Castlefield basin.", ""),
-    ("sky_glasgow", "Glasgow skyline", "The Finnieston Crane and the Clyde.", ""),
-    ("sky_birmingham", "Birmingham skyline", "From Gas Street Basin.", ""),
+ART = [  # name, title, what it shows. A name with no fresh JPG falls back to v1/<name>.jpg and is marked as awaiting its redo.
+    ("heathrow", "Heathrow's third runway", "A supersonic airliner lifts off past a colonnaded glass terminal."),
+    ("forth_a", "Forth hyperloop bridge, option A", "Granite towers and a web of cables carrying a glass tube, beside the 1890 bridge."),
+    ("forth_b", "Forth hyperloop bridge, option B", "Branching organic arches carrying the same tube."),
+    ("reservoir", "A new Welsh reservoir, being built", "Half-finished dam with cranes and driverless plant."),
+    ("smr_castle2", "A nuclear castle", "Small modular reactors at Wylfa, Anglesey: containment domes, turbine hall, classical ornament."),
+    ("crystal_palace", "The Crystal Palace rebuilt in Hyde Park", "Across the Serpentine, modern London behind."),
+    ("cambridge_labs", "New labs on the Backs, Cambridge", "A classical college front with glass between the columns."),
+    ("marischal", "Marischal College extension, Aberdeen", "Granite piers and glass continuing the old front."),
+    ("car_factory", "A dark factory at Goodwood", "Robots build grand tourers; the cars drive themselves away."),
+    ("datacentre", "A data centre on the Thames", "Stone arcade in Docklands with server racks behind the glass."),
+    ("mansion_blocks", "Ten-storey mansion blocks", "A new London avenue, stone frame and glass bays."),
+    ("sky_edinburgh", "Edinburgh skyline", "From Calton Hill, the National Monument completed, new towers beyond."),
+    ("leeds_tram", "A tram for Leeds", "Driverless, past Leeds Town Hall, taller new buildings along the street."),
+    ("shipyard", "Belfast shipyard", "Samson and Goliath, Titanic Belfast, City Hall and Cave Hill."),
+    ("gibraltar", "Techno Gibraltar", "A new city of towers round the foot of the Rock."),
+    ("leader", "Statesman and engineer over the plans", "Present day, in a stone and glass room, a shipyard beyond."),
+    ("sky_liverpool", "Liverpool skyline", "The Three Graces, with Lutyens's cathedral built at last."),
+    ("sky_newcastle", "Newcastle skyline", "The Tyne Bridge from the quayside."),
+    ("sky_glasgow", "Glasgow skyline", "The Finnieston Crane and the Clyde."),
+    ("sky_manchester", "Manchester skyline", "From Castlefield basin."),
+    ("sky_birmingham", "Birmingham skyline", "From Gas Street Basin."),
+    ("spaceport", "SaxaVord Spaceport, Shetland", "A rocket on the cliffs of Unst. First batch."),
+    ("hs2_euston", "Euston, with HS2 finished", "The Euston Arch rebuilt in front of a new train hall. First batch."),
+    ("pylons", "Pylons across the Fens", "Sculptural pylons running to Ely Cathedral. First batch."),
+    ("lower_thames", "Lower Thames Crossing", "The Essex tunnel portal. First batch."),
+    ("new_town", "A new town", "Bird's-eye prospect. First batch."),
+    ("townhouses", "New Georgian street, London", "First batch. Rejected: nothing modern in it."),
+    ("forth", "A fourth Forth bridge", "First batch. Rejected: the bridge is not pretty."),
+    ("smr_castle", "A reactor built like a castle", "First batch. Rejected: does not read as nuclear."),
 ]
 GROUPS = [  # manifest group, code letter, anchor, heading, one line
+    ("Pinterest", "P", "pinterest", "Your Pinterest board", "British picks from your Architecture & urban design board."),
     ("Create Streets", "C", "create-streets", "Create Streets", "Watercolours and sketches from their projects and reports. Several are by Francis Terry."),
     ("Forest City", "F", "forest-city", "Forest City", "Elevations from the We Can Build a City report. The site has no street scenes, only buildings among trees."),
     ("Classical and new traditional", "N", "new-traditional", "New traditional architects", "Francis Terry, Léon Krier, ADAM Architecture, John Simpson, Ben Pentreath: presentation drawings for Poundbury, Nansledan and other new towns."),
@@ -47,11 +53,13 @@ GROUPS = [  # manifest group, code letter, anchor, heading, one line
     ("Historical drawings", "H", "historical", "Historical drawings", "The tradition the style borrows from: railway lithographs, competition perspectives, visionary schemes. From Wikimedia Commons."),
 ]
 
-have = [a for a in ART if (art / f"{a[0]}.jpg").exists()]
+def pick(n):  # fresh image, else the first version awaiting its redo
+    return (art / f"{n}.jpg", "") if (art / f"{n}.jpg").exists() else (art / "v1" / f"{n}.jpg", "First version shown. The redo is queued.")
+have = [(n, t, c, *pick(n)) for n, t, c in ART if pick(n)[0].exists()]
 arts = "\n".join(
-    f'<figure><img src="{uri(art / f"{n}.jpg")}" alt="{esc(t)}"><figcaption><i>S{i}</i><b>{esc(t)}</b><span>{esc(c)}'
+    f'<figure><img src="{uri(p)}" alt="{esc(t)}"><figcaption><i>S{i}</i><b>{esc(t)}</b><span>{esc(c)}'
     f'{f" <span class=flag>{esc(f)}</span>" if f else ""}</span></figcaption></figure>'
-    for i, (n, t, c, f) in enumerate(have, 1))
+    for i, (n, t, c, p, f) in enumerate(have, 1))
 
 refs = json.loads((refs_dir / "refs.json").read_text())
 sections, nav, n_ref = [], [], 0
