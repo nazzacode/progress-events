@@ -1,0 +1,73 @@
+<meta charset="utf-8">
+<title>Progress Events Illustration Round Two</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one paper sheet. New sketches first, two per row and large; then references as a tighter contact sheet grouped by source. Every image carries a short code to quote back. Single fixed paper-white world, same tokens as the mood board. */
+:root{
+  --paper:#faf8f3; --ink:#1e1f21; --grey:#6e6f73; --soft:#a3a29d; --rule:#e7e4de; --tint:#f3f1ec;
+  --blue:#2f4a6d; --ochre:#b98a3e;
+  --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:48px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:64px}
+header h1{font-family:var(--serif);font-weight:400;font-size:2.6rem;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+header p{color:var(--grey);max-width:62ch;margin:10px 0 0}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:.86rem}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+section{display:flex;flex-direction:column;gap:22px;min-width:0}
+.head{display:flex;flex-direction:column;gap:4px}
+h2{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin:0;text-wrap:balance}
+h3{font-family:var(--serif);font-weight:500;font-size:1.15rem;margin:0;padding-top:14px;border-top:1px solid var(--rule)}
+.lab{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.lede{color:var(--grey);max-width:64ch;margin:0}
+.group{display:flex;flex-direction:column;gap:16px}
+.group>p{color:var(--grey);font-size:.9rem;max-width:64ch;margin:0}
+figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+figcaption{font-size:.86rem;color:var(--grey);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:baseline}
+figcaption b{font-family:var(--serif);font-weight:500;font-size:1rem;color:var(--ink)}
+figcaption i{font-style:normal;font-size:.7rem;letter-spacing:.08em;color:var(--ochre);font-variant-numeric:tabular-nums}
+figcaption span{grid-column:2}
+.art{display:grid;grid-template-columns:1fr 1fr;gap:34px 26px}
+.art img{width:100%;display:block;border:1px solid var(--rule)}
+.art .flag{color:var(--blue)}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:26px 20px;align-items:start}
+.refs img{width:100%;display:block;border:1px solid var(--rule);background:#fff}
+.refs figcaption b{font-size:.95rem}
+.refs figcaption span{font-size:.8rem}
+.note{background:var(--tint);padding:14px 16px;font-size:.9rem;color:#3b3c3f;max-width:72ch;margin:0}
+@media (max-width:760px){.art{grid-template-columns:1fr}header h1{font-size:2rem}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="lab">Progress Events · illustration</div>
+    <h1>Round two sketches and a reference wall</h1>
+    <p>__N_ART__ new sketches of real British places with imagined additions, then __N_REF__ references grouped by source. Every image has a code. Tell me which codes are right and which are wrong and I'll steer round three from that.</p>
+    <nav><a href="#sketches">Round two sketches</a>__NAV__</nav>
+  </header>
+
+  <section id="sketches">
+    <div class="head">
+      <div class="lab">Generated · Codex image model</div>
+      <h2>Round two</h2>
+      <p class="lede">What changed from round one: one hero subject per sheet, a named place, a low or steep viewpoint with lines running to a vanishing point, and more bare paper. All were made with Codex's image model, using the round-one viaduct as the style reference. They are 2:1 and composed to crop to the 3:1 email banner.</p>
+    </div>
+    <div class="art">
+      __ART__
+    </div>
+    <p class="note">__ART_NOTE__</p>
+  </section>
+
+  <section>
+    <div class="head">
+      <div class="lab">References · private review only</div>
+      <h2>Reference wall</h2>
+      <p class="lede">Other people's work, here so you can point at what matches. None of it goes in the email. Each image links to the page it came from.</p>
+    </div>
+    __REFS__
+    <p class="note">__REF_NOTE__</p>
+  </section>
+</div>
