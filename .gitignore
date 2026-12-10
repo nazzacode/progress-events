@@ -12,6 +12,8 @@ reading-table.md
 reading-table.csv
 newsletter/mockup.html
 newsletter/moodboard.html
+# holds other people's reference images: local only
+newsletter/gallery.html
 newsletter/art/*.png
 newsletter/art/log_*.txt
 newsletter/email.html
