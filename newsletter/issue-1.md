@@ -1,44 +1,34 @@
-Issue 1 draft. Uses the pre-ticked picks from the picker. Not sent.
+Issue 1 draft, for a send on Thu 10 Dec 2026. Not sent.
 
 Subject options
 1. Progress Events: what's on this week
-2. Christmas drinks on a boat, and what's on in London
-3. AI abundance at LSE, a minister's dinner, and Christmas drinks
-4. Progress Events #1
+2. A Christmas hackathon, a war-readiness debate, and what to book for January
+3. Progress Events #1
 
 ---
 
 Hi all,
 
-You're getting this because you follow Progress Events on Luma, the calendar of London events on building, growth, science and tech. From now on I'll send one short email a week: what's on, and what you need to book early. If you'd rather not get it, unsubscribe at the bottom.
-
-First, our own. The LFG Progress Salon is doing Christmas drinks on Wednesday 16 December, 7–10pm, on the boat at Tamesis Dock (Albert Embankment). Pints, mince pies and a book swap, so bring one you've finished. We'll look back at Season 1 and plan Season 2, and anyone can propose or host a session. It's free, but spaces are limited and it's approval only.
-https://luma.com/uwaykuxb
+You're getting this because you follow Progress Events on Luma, the calendar of London events on building, growth, science and tech. From now on I'll send one short email a week: what's on, and what you need to book early. If you'd rather not get it, reply "stop" and I'll take you off.
 
 This week
 
-Thu 3 Dec, 1:20pm. Building Abundance: How Britain can flourish in the age of AI. Works in Progress take over LSE's Old Theatre for the afternoon: Dominic Cummings, Ben Southwood, Saloni Dattani, Sam Bowman, Pamela Dow and more. Free.
-https://www.lse.ac.uk/law/events/public/building-abundance-how-britain-can-flourish-in-the-age-of-ai
+Sat 12 Dec, 10am–6pm. Merry Shipmas, a Christmas hackathon. Build something with AI and get real users before New Year. $1,500 in prizes, food provided. Approval needed.
+https://luma.com/287lbg3w
 
 Next week
-
-Tue 8 Dec, 6:30pm. Entrepreneurs' Dinner with Chris McDonald MP, from The Entrepreneurs Network. A roundtable with the science minister on why so much of the value from UK research ends up abroad. Seven seats left and you need approval, so apply now.
-https://luma.com/n81ubov6
-
-Tue 8 Dec, 6:30pm. A New Liberal Christmas at the National Liberal Club, from London New Liberals. £6.50, smart dress.
-https://luma.com/NewLiberalChristmas
-
-The week after
 
 Tue 15 Dec, 10am. ThinkLabs: what would it take to be ready for war within 1,000 days? Al Carns MP and Jack Pannell, chaired by Deborah Haynes, at Labour Together.
 https://thinklabour.co.uk/events/readiness-and-resilience
 
-Fri 18 Dec, 6pm. Merry Shipmas, a Christmas hackathon in Dalston. Build something with AI and get real users before New Year. $1,500 in prizes.
-https://luma.com/287lbg3w
+Thu 17 Dec, 6:30pm. Christmas drinks from Nation of Artisans, Science Works, UK Dynamism, TxP and Community Jameel. Craft, science and tech people, with mince pies. Seven places left, approval needed.
+https://luma.com/nationofartisans?e=evt-huXgTEusUTqdlkQ
 
-Book now for later
+Then it goes quiet until the new year.
 
-Sat 16 Jan. Land Talks x Night Cafe house party. £10, 55 places left.
+Book now for January and February
+
+Sat 16 Jan. Land Talks x Night Cafe house party. £10, 54 places left.
 https://luma.com/p48k09mw
 
 Thu 28 Jan. Cities Outlook 2027 London launch, Centre for Cities. Places are capped, so register interest now.
@@ -54,6 +44,6 @@ Everything else is on the calendar: https://luma.com/progressevents
 Who runs these events: https://nazzacode.github.io/friends-of-progress/
 Know one we're missing? Hit Submit Event on the calendar, or just reply.
 
-Hope to see you on the boat.
+Hope to see you at one of these.
 
 Nathan
