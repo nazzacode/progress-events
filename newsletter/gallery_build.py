@@ -27,7 +27,16 @@ ART = [  # name, title, what it shows, flag (known flaw or "")
     ("smr_castle", "A reactor built like a castle", "Small modular reactor at Wylfa, Anglesey, Snowdonia behind.", "Too medieval. A plainer, modern version is queued."),
     ("new_town", "A new town", "Bird's-eye prospect: station, avenue, market square, crescent.", "The train came out as a steam engine. A redo is queued."),
     ("cambridge_labs", "New labs on the Backs, Cambridge", "A laboratory court along the Cam, King's College Chapel behind.", "Edges came out ragged on the left. A redo is queued."),
-    ("smr_castle2", "A reactor built like a castle, take two", "Same site, plain modern drums and keep, no battlements.", ""),
+    ("smr_castle2", "A reactor built like a castle, ornamented", "Same site. Classical ornament carried out in stone, steel and glass.", ""),
+    ("mansion_blocks", "Ten-storey mansion blocks", "A new London avenue in the St John's Wood and Upper West Side manner.", ""),
+    ("leader", "Statesman and engineer over the plans", "Present day, in a glass and steel room, a shipyard beyond.", ""),
+    ("gibraltar", "Techno Gibraltar", "A new city of towers round the foot of the Rock.", ""),
+    ("sky_edinburgh", "Edinburgh skyline", "From Calton Hill, new towers beyond the castle.", ""),
+    ("sky_liverpool", "Liverpool skyline", "The Three Graces from the Mersey, new towers along the docks.", ""),
+    ("sky_newcastle", "Newcastle skyline", "The Tyne Bridge from the quayside.", ""),
+    ("sky_manchester", "Manchester skyline", "From Castlefield basin.", ""),
+    ("sky_glasgow", "Glasgow skyline", "The Finnieston Crane and the Clyde.", ""),
+    ("sky_birmingham", "Birmingham skyline", "From Gas Street Basin.", ""),
 ]
 GROUPS = [  # manifest group, code letter, anchor, heading, one line
     ("Create Streets", "C", "create-streets", "Create Streets", "Watercolours and sketches from their projects and reports. Several are by Francis Terry."),
