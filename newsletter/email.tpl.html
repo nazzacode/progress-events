@@ -3,28 +3,36 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Layout: layout B ("Luma digest") at real email width: masthead, sketch banner, intro, this-week rows with covers, coming-up rows, footer */
+/* Layout: picker rail (left, the full calendar list) drives the email (right, layout B at real email width); stacks on phones */
 :root{
   --desk:#efede8; --paper:#fbfaf7; --ink:#1e1f21; --grey:#6e6f73; --soft:#a3a29d; --rule:#e7e4de; --blue:#2f4a6d;
   --serif:"Newsreader",Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif; color-scheme:light;
 }
 body{background:var(--desk);color:var(--ink);font-family:var(--sans)}
-.desk{padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.meta{max-width:600px;margin:0 auto 10px;font-size:12.5px;color:var(--grey);display:flex;flex-direction:column;gap:2px}
+.app{display:grid;grid-template-columns:300px minmax(0,600px);gap:32px;justify-content:center;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (max-width:980px){.app{grid-template-columns:minmax(0,600px)}}
+aside{align-self:start;position:sticky;top:calc(16px + env(safe-area-inset-top,0px));max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);padding:18px 18px 12px}
+@media (max-width:980px){aside{position:static;max-height:none}}
+aside h1{font-family:var(--serif);font-weight:400;font-size:20px;margin:0}
+aside p{font-size:12.5px;color:var(--grey);margin:4px 0 10px;line-height:1.45}
+.psec{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin:14px 0 2px}
+.pick{display:grid;grid-template-columns:16px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--rule);cursor:pointer;font-size:13px;line-height:1.3}
+.pick input{accent-color:var(--blue);width:15px;height:15px;margin:2px 0 0}
+.pick span{display:block;color:var(--grey);font-size:11.5px}
+.meta{font-size:12.5px;color:var(--grey);display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
 .meta b{color:var(--ink);font-weight:500}
-.mail{max-width:600px;margin:0 auto;background:var(--paper);padding:36px 40px 28px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.mail{background:var(--paper);padding:36px 40px 28px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 @media (max-width:520px){.mail{padding:24px 18px 20px}}
-.mast{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
-.mast img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply}
-.mast b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.015em;line-height:1;display:block}
-.mast small{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:9px}
+.brand img{height:34px;width:auto;display:block}
+.brand b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.015em;line-height:1}
+.mast small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);padding-bottom:3px;white-space:nowrap}
+@media (max-width:520px){.mast{flex-direction:column;align-items:flex-start}}
 .banner{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;margin:22px 0 4px;mix-blend-mode:multiply}
-.intro{font-size:15px;line-height:1.6;color:#33353a;margin:8px 0 0}
-.intro a{color:var(--blue)}
-.hello{font-family:var(--serif);font-size:24px;line-height:1.2;margin:22px 0 0}
+.intro{font-size:15px;line-height:1.6;color:#33353a;margin:18px 0 0}
 .note{font-size:14px;line-height:1.6;color:#33353a;margin:12px 0 0}
-.note a{color:var(--blue)}
-.ph{border:1px dashed #cfcac0;padding:10px 12px;color:var(--grey)}
+.intro a,.note a{color:var(--blue)}
 .sh{margin:34px 0 4px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:8px}
 .ev{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
 .ev img{width:76px;height:76px;object-fit:cover;display:block}
@@ -39,35 +47,64 @@ body{background:var(--desk);color:var(--ink);font-family:var(--sans)}
 .up .sum{margin-top:2px;font-size:12.5px;color:var(--grey)}
 @media (max-width:460px){.ev{grid-template-columns:60px 1fr}.ev img{width:60px;height:60px}.ev .go,.up .go{display:none}.up{grid-template-columns:54px 1fr}}
 .sign{font-family:var(--serif);font-size:16px;margin:28px 0 0;line-height:1.5}
+.sign a{color:var(--blue);font-family:var(--sans);font-size:12.5px}
 .foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--soft);line-height:1.7}
 .foot a{color:var(--grey)}
 </style>
 
-<div class="desk">
-  <div class="meta"><span><b>From</b> Nathan, Progress Events</span><span><b>Subject</b> __SUBJECT__</span></div>
-  <article class="mail">
-    <div class="mast"><img src="__LOGO__" alt=""><div><b>Progress Events</b><small>No. 1 · Thursday 10 December 2026</small></div></div>
-    <img class="banner" src="__BANNER__" alt="Sketch of the London skyline with cranes">
-    <p class="hello">Welcome to Progress Events.</p>
-    <p class="intro">This is a short weekly email for people who want Britain to build again: homes, energy, railways, science, and a state that works. Each week I'll send what's on in London and what you need to book early.</p>
+<div class="app">
+  <aside>
+    <h1>Pick the events</h1>
+    <p>This is everything on the calendar for the period. Tick what goes in; the email updates as you go.</p>
+    <div id="picks"></div>
+  </aside>
 
-    <div class="sh"><span>This week</span><span>12–18 December</span></div>
-    __WEEK__
+  <main>
+    <div class="meta"><span><b>From</b> Nathan, Progress Events</span><span><b>Subject</b> Progress Events No. 1: what's on this week</span></div>
+    <article class="mail">
+      <div class="mast"><div class="brand"><img src="__LOGO__" alt=""><b>Progress Events</b></div><small>No. 1 · 10 December 2026</small></div>
+      <img class="banner" src="__BANNER__" alt="Sketch of the London skyline with cranes">
+      <p class="intro">Welcome to the first Progress Events email: a short weekly list of events for pro-growth, pro-abundance people, mainly in London. Here's what's on, and what to book before it fills up.</p>
 
-    <div class="sh"><span>Coming up</span><span>Book early</span></div>
-    __SOON__
+      <div id="weekSec"><div class="sh"><span>This week</span><span>12–18 December</span></div><div id="week"></div></div>
+      <div id="soonSec"><div class="sh"><span>Coming up</span><span>Book early</span></div><div id="soon"></div></div>
 
-    <div class="sh"><span>Where this comes from</span></div>
-    <p class="note">Every six hours we check the calendars and websites of about 40 organisations and add anything on-theme to one <a href="https://luma.com/progressevents">Progress Events calendar</a>. They range from Looking for Growth, the Adam Smith Institute and Works in Progress to Create Streets, Centre for Cities, SoTA and the London Society. The full list is at <a href="https://nazzacode.github.io/friends-of-progress/">Friends of Progress</a>, our directory of who's who.</p>
-    <p class="note">Know an event or an organisation we're missing? Reply to this email, or hit Submit Event on the calendar.</p>
+      <div class="sh"><span>Notes</span></div>
+      <p class="note">The LFG Progress Salon is the one I run myself. It's a reading group on how countries actually get built, and on Wednesday we're having Christmas drinks and planning next year's sessions. Come and say hello.</p>
 
-    <div class="sh"><span>Notes</span></div>
-    <p class="note ph">[Nathan: a few lines of chat in your own words. For example what you went to last week, or what you're looking forward to.]</p>
+      <div class="sh"><span>About Progress Events</span></div>
+      <p class="note">One <a href="https://luma.com/progressevents">calendar</a> for every progress, growth and abundance event in London and the UK. It updates itself from about 40 organisations, listed at <a href="https://nazzacode.github.io/friends-of-progress/">Friends of Progress</a>. Missing an event or an organisation? Reply to this email, or hit Submit Event on the calendar.</p>
 
-    <p class="sign">Hope to see you at one of these.<br>Nathan</p>
-    <div class="foot">
-      <a href="https://luma.com/progressevents">Full calendar</a> · <a href="https://luma.com/progressevents">Submit an event</a> · <a href="https://nazzacode.github.io/friends-of-progress/">Who runs these events</a><br>
-      You're getting this because you follow Progress Events on Luma. <a href="#unsubscribe">Unsubscribe</a>
-    </div>
-  </article>
+      <p class="sign">Hope to see you at one of these.<br>Nathan Sharp<br><a href="https://x.com/nazzasharp">@nazzasharp</a></p>
+      <div class="foot">
+        <a href="https://luma.com/progressevents">Full calendar</a> · <a href="https://luma.com/progressevents">Submit an event</a> · <a href="https://nazzacode.github.io/friends-of-progress/">Friends of Progress</a><br>
+        You're getting this because you follow Progress Events on Luma. <a href="#unsubscribe">Unsubscribe</a>
+      </div>
+    </article>
+  </main>
 </div>
+
+<script>
+const EV = __DATA__;
+const KEY = "pe-issue1-picks-v2";
+let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const on = new Set(saved || EV.filter(e => e.on).map(e => e.id));
+const row = e => `<label class="pick"><input type="checkbox" id="p-${e.id}" ${on.has(e.id) ? "checked" : ""}><div>${esc(e.title)}<span>${esc(e.when)} · ${esc(e.who)}</span></div></label>`;
+document.getElementById("picks").innerHTML =
+  `<div class="psec">This week</div>` + EV.filter(e => e.sec === "week").map(row).join("") +
+  `<div class="psec">Coming up</div>` + EV.filter(e => e.sec === "soon").map(row).join("");
+const ev = e => `<a class="ev" href="${e.url}">${e.img ? `<img src="${e.img}" alt="">` : `<span></span>`}<div><div class="when">${esc(e.when)}</div>
+  <div class="ttl">${esc(e.title)}</div><div class="who">${esc(e.who)}</div><div class="sum">${esc(e.sum)}</div></div><span class="go">Book ↗</span></a>`;
+const up = e => `<a class="up" href="${e.url}"><span class="d">${esc(e.short)}</span><div><div class="ttl">${esc(e.title)}</div><div class="sum">${esc(e.who)}. ${esc(e.sum)}</div></div><span class="go">Book ↗</span></a>`;
+function render() {
+  const wk = EV.filter(e => on.has(e.id) && e.sec === "week"), sn = EV.filter(e => on.has(e.id) && e.sec === "soon");
+  document.getElementById("week").innerHTML = wk.map(ev).join("");
+  document.getElementById("soon").innerHTML = sn.map(up).join("");
+  document.getElementById("weekSec").hidden = !wk.length;
+  document.getElementById("soonSec").hidden = !sn.length;
+  try { localStorage.setItem(KEY, JSON.stringify([...on])) } catch (e) {}
+}
+document.getElementById("picks").addEventListener("change", x => { const id = x.target.id.slice(2); x.target.checked ? on.add(id) : on.delete(id); render(); });
+render();
+</script>
