@@ -46,12 +46,12 @@ body = f'''<div style="background:#efede8;padding:24px 8px"><table align="center
 <td valign="bottom" style="font:30px/1 {SERIF};color:{INK}">Progress Events</td>
 <td valign="bottom" align="right" style="font:10.5px {SANS};letter-spacing:1.5px;text-transform:uppercase;color:{GREY};padding-bottom:3px">No. 1 &middot; 10 December 2026</td></tr></table></td></tr>
 <tr><td style="padding:22px 0 0"><img src="{cid(HERE / "img/banner.jpg")}" width="528" alt="Sketch of the London skyline with cranes" style="display:block;width:100%;height:auto;border:0"></td></tr>
-<tr><td style="padding:18px 0 0;font:15px/1.6 {SANS};color:#33353a">Welcome to the first Progress Events email: a short weekly list of events for pro-growth, pro-abundance people, mainly in London. Here's what's on, and what to book before it fills up.</td></tr>
+<tr><td style="padding:18px 0 0;font:15px/1.6 {SANS};color:#33353a">Welcome to the first issue of the Progress Events email. Each week I hand-pick a few of the most interesting progress and growth events from the <a href="https://luma.com/progressevents" style="color:{BLUE}">Progress Events calendar</a>, mainly in London, and flag anything you need to book early. There's a good set this week, starting with Christmas drinks on a boat.</td></tr>
 {sh("This week", "12&ndash;18 December") + "".join(map(week, wk)) if wk else ""}
 {sh("Coming up", "Book early") + "".join(map(soon, sn)) if sn else ""}
 <tr><td style="padding:28px 0 0;font:16px/1.5 {SERIF};color:{INK}">The first one, the LFG Progress Salon, is one I run myself, so come and say hello.<br><br>Nathan</td></tr>
-<tr><td style="padding:28px 0 0"><div style="border-top:1px solid {RULE};padding-top:12px;font:11.5px/1.7 {SANS};color:{SOFT}">Progress Events is one calendar for every progress, growth and abundance event in London and the UK, drawn from about 40 organisations. Missing one? Just reply.<br>
-<a href="https://luma.com/progressevents" {A}>Full calendar</a> &middot; <a href="https://luma.com/progressevents" {A}>Submit an event</a> &middot; <a href="https://nazzacode.github.io/friends-of-progress/" {A}>Friends of Progress</a><br>To stop getting this, reply "unsubscribe".</div></td></tr>
+<tr><td style="padding:28px 0 0"><div style="border-top:1px solid {RULE};padding-top:12px;font:11.5px/1.7 {SANS};color:{SOFT}">You're getting this because you follow the Progress Events calendar on Luma: one calendar for every progress, growth and abundance event in London and the UK, drawn from about 40 organisations. Missing one? Let us know.<br>
+<a href="https://luma.com/progressevents" {A}>Full calendar</a> &middot; <a href="https://nazzacode.github.io/friends-of-progress/" {A}>Friends of Progress</a> &middot; To unsubscribe, reply "unsubscribe".</div></td></tr>
 </table></td></tr></table></div>'''
 out.write_text(body)
 for p in atts: print(f"sha256:{hashlib.sha256(p.read_bytes()).hexdigest()}:{p.resolve()}")
