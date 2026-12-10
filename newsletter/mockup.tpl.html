@@ -1,0 +1,155 @@
+<title>Progress Events Issue 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: picker rail (left) drives a 600px email preview (right) sitting on an inbox-grey ground; stacks on phones */
+:root{
+  --page:#eceae6; --rail:#ffffff; --ink:#1f2328; --muted:#6b6f76; --line:#dedbd5;
+  --mail:#fffdf9; --mail-ink:#1d2024; --amber:#b5631e; --amber-soft:#f6e8d8; --steam:#5d6a73;
+  --ui:"Inter",system-ui,sans-serif; --serif:Georgia,"Times New Roman",serif; --sans:Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--page:#16181b;--rail:#1e2125;--ink:#e7e5e0;--muted:#9a9ea5;--line:#30343a;color-scheme:dark}}
+:root[data-theme="dark"]{--page:#16181b;--rail:#1e2125;--ink:#e7e5e0;--muted:#9a9ea5;--line:#30343a;color-scheme:dark}
+body{background:var(--page);color:var(--ink);font-family:var(--ui)}
+.app{display:grid;grid-template-columns:330px 1fr;gap:28px;max-width:1040px;margin:0 auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (max-width:900px){.app{grid-template-columns:1fr}}
+aside{background:var(--rail);border:1px solid var(--line);border-radius:12px;padding:16px;align-self:start;position:sticky;top:calc(16px + env(safe-area-inset-top,0px));max-height:calc(100vh - 32px);overflow:auto}
+@media (max-width:900px){aside{position:static;max-height:none}}
+aside h1{font-size:1rem;margin:0}
+aside p{color:var(--muted);font-size:.84rem;margin:4px 0 12px}
+.pick{display:grid;grid-template-columns:18px 56px 1fr;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:.86rem}
+.pick img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+.pick b{display:block;font-weight:600;line-height:1.25}
+.pick span{color:var(--muted);font-size:.78rem}
+.pick input{accent-color:var(--amber);width:16px;height:16px}
+.sec{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.notes{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.preview{min-width:0}
+.hdr{font-size:.78rem;color:var(--muted);margin:0 0 8px;max-width:600px;margin-inline:auto;display:flex;flex-direction:column;gap:2px}
+.hdr b{color:var(--ink);font-weight:600}
+
+/* ---- the email itself: fixed light palette, email-safe fonts ---- */
+.mail{max-width:600px;margin:0 auto;background:var(--mail);color:var(--mail-ink);font-family:var(--sans);font-size:15px;line-height:1.55;border-radius:4px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.mail a{color:var(--amber)}
+.banner{position:relative}
+.banner img{display:block;width:100%;height:150px;object-fit:cover}
+.mast{position:absolute;left:20px;bottom:14px;display:flex;align-items:center;gap:10px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.mast img{width:38px;height:38px;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.mast b{font-family:var(--serif);font-size:26px;font-weight:normal;letter-spacing:.01em;display:block;line-height:1}
+.mast span{font-size:12px;opacity:.95}
+.body{padding:22px 24px 8px;display:flex;flex-direction:column;gap:22px}
+.body p{margin:0}
+h3{font-family:var(--serif);font-weight:normal;font-size:21px;margin:0 0 10px;color:var(--mail-ink);border-bottom:1px solid #e6dfd4;padding-bottom:6px}
+.feature{background:var(--amber-soft);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:230px 1fr;align-items:start}
+@media (max-width:520px){.feature{grid-template-columns:1fr}}
+.feature img{width:100%;aspect-ratio:1/1;height:auto;object-fit:cover;display:block;max-width:100%}
+.feature div{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);font-weight:bold}
+.feature h4{font-family:var(--serif);font-weight:normal;font-size:20px;margin:0;line-height:1.2}
+.btn{display:inline-block;background:var(--amber);color:#fff!important;text-decoration:none;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:4px;align-self:flex-start}
+.ph{border:1.5px dashed #c9a983;border-radius:6px;padding:10px 12px;color:#8a6a45;font-size:14px;background:#fffaf2}
+.big{display:block;text-decoration:none;color:inherit;border:1px solid #e6dfd4;border-radius:6px;overflow:hidden}
+.big img{width:100%;height:220px;object-fit:cover;display:block}
+.big div{padding:10px 14px 12px}
+.d{font-size:12px;color:var(--steam);font-weight:bold;letter-spacing:.02em}
+.t{font-family:var(--serif);font-size:18px;line-height:1.25;color:var(--mail-ink)}
+.h{font-size:12.5px;color:var(--steam)}
+.l{font-size:13.5px;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:460px){.grid{grid-template-columns:1fr}}
+.card{text-decoration:none;color:inherit;display:flex;flex-direction:column;border:1px solid #e6dfd4;border-radius:6px;overflow:hidden}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;max-width:100%}
+.card div{padding:8px 10px 10px;display:flex;flex-direction:column;gap:2px}
+.card .t{font-size:15.5px}
+.book{font-size:13px;font-weight:bold;color:var(--amber);margin-top:4px}
+.callout{border-left:3px solid var(--amber);padding:2px 0 2px 12px}
+.foot{background:#f3efe8;color:#5c6066;font-size:12.5px;padding:16px 24px;margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.foot a{color:#5c6066}
+</style>
+
+<div class="app">
+  <aside>
+    <h1>Pick this week's events</h1>
+    <p>Tick or untick and the email on the right updates. Pictures are each event's own cover image.</p>
+    <div id="picks"></div>
+    <div class="notes">Not shown: London Society talks and tours (no images, tickets open in January), Centre for London webinar, LFG socials.</div>
+  </aside>
+
+  <main class="preview">
+    <div class="hdr"><span><b>From:</b> Nathan · Progress Events</span><span><b>Subject:</b> Progress Events #1: Christmas drinks on a boat, and what's on</span></div>
+    <article class="mail">
+      <div class="banner">
+        <img src="__COVER__" alt="Progress Events cover">
+        <div class="mast"><img src="__AVATAR__" alt=""><div><b>Progress Events</b><span>Issue 1 · Thursday 10 December</span></div></div>
+      </div>
+      <div class="body">
+        <p>Hi all,</p>
+        <p>This is the first Progress Events email. Once a week I'll send you what's on the calendar: London events on building, growth, science and tech, plus anything that needs booking early. Know an event or an org we're missing? Just reply.</p>
+
+        <section>
+          <div class="feature">
+            <img src="__SALON__" alt="LFG Progress Salon Christmas poster">
+            <div>
+              <span class="kicker">Our event · Wed 16 Dec · 19:00</span>
+              <h4>LFG Progress Salon: Christmas Drinks &amp; The Year Ahead</h4>
+              <p style="font-size:14px">The salon is where we read history and political theory to work out how countries actually get built. Season 1 covered Burnham, the Fabians, the Meiji Restoration, Polanyi and the decline of the aristocracy. Now pints and mince pies on the boat at Tamesis Dock, a book swap, and planning Season 2. Anyone can host a session. Free, limited spaces.</p>
+              <a class="btn" href="https://luma.com/uwaykuxb">Request a place</a>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3>Last week</h3>
+          <div class="ph">[Nathan: two or three lines on an event you went to. Which one was it?]</div>
+        </section>
+
+        <section id="week"><h3>This week</h3><div id="weekList" style="display:flex;flex-direction:column;gap:14px"></div></section>
+
+        <p class="callout" id="callout">Book now: Nation of Artisans' Christmas drinks has seven places left, and places at the Cities Outlook launch are capped.</p>
+
+        <section id="soon"><h3>Coming up</h3><div class="grid" id="soonGrid"></div></section>
+
+        <p>Everything else is on the calendar. Hope to see you at one of these.<br>Nathan</p>
+      </div>
+      <div class="foot">
+        <span><a href="https://luma.com/progressevents">Full calendar</a> · <a href="https://luma.com/progressevents">Submit an event</a> · <a href="https://nazzacode.github.io/friends-of-progress/">Who runs these events</a></span>
+        <span>You're getting this because you follow Progress Events on Luma. <a href="#unsubscribe">Unsubscribe</a></span>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script>
+const EV = __DATA__;
+const KEY = "pe-issue1-mock";
+let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)) } catch (e) {}
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const on = new Set(saved || EV.filter(e => e.on).map(e => e.id));
+
+const row = e => `<label class="pick"><input type="checkbox" id="p-${e.id}" ${on.has(e.id) ? "checked" : ""}>
+  <img src="${e.img}" alt=""><div><b>${esc(e.title)}</b><span>${esc(e.date)} · ${esc(e.host)}</span></div></label>`;
+document.getElementById("picks").innerHTML =
+  `<div class="sec">This week</div>` + EV.filter(e => e.sec === "week").map(row).join("") +
+  `<div class="sec">Coming up</div>` + EV.filter(e => e.sec === "soon").map(row).join("");
+
+const big = e => `<a class="big" href="${e.url}"><img src="${e.img}" alt=""><div>
+  <div class="d">${esc(e.date)}</div><div class="t">${esc(e.title)}</div><div class="h">${esc(e.host)}</div>
+  <div class="l">${esc(e.line)}</div><div class="book">Book →</div></div></a>`;
+const card = e => `<a class="card" href="${e.url}"><img src="${e.img}" alt=""><div>
+  <div class="d">${esc(e.date)}</div><div class="t">${esc(e.title)}</div><div class="h">${esc(e.host)}</div>
+  <div class="l">${esc(e.line)}</div><div class="book">Book →</div></div></a>`;
+
+function render() {
+  const pick = EV.filter(e => on.has(e.id));
+  const wk = pick.filter(e => e.sec === "week"), sn = pick.filter(e => e.sec === "soon");
+  document.getElementById("weekList").innerHTML = wk.map(big).join("");
+  document.getElementById("soonGrid").innerHTML = sn.map(card).join("");
+  document.getElementById("week").hidden = !wk.length;
+  document.getElementById("soon").hidden = !sn.length;
+  try { localStorage.setItem(KEY, JSON.stringify([...on])) } catch (e) {}
+}
+document.getElementById("picks").addEventListener("change", ev => {
+  const id = ev.target.id.slice(2); ev.target.checked ? on.add(id) : on.delete(id); render();
+});
+render();
+</script>
