@@ -1,0 +1,152 @@
+<meta charset="utf-8">
+<title>Progress Events Mood Board</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column of sections (direction → references → imagery → type/colour → layouts); a single fixed paper-white world */
+:root{
+  --paper:#fbfaf7; --ink:#1e1f21; --grey:#6e6f73; --soft:#a3a29d; --rule:#e7e4de; --tint:#f3f1ec;
+  --blue:#2f4a6d; --ochre:#b98a3e;
+  --serif:"Newsreader",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-block:48px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:64px}
+header h1{font-family:var(--serif);font-weight:400;font-size:2.6rem;letter-spacing:-.01em;margin:0}
+header p{color:var(--grey);max-width:60ch;margin:10px 0 0}
+h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 4px}
+.lab{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.lede{color:var(--grey);max-width:62ch;margin:0 0 22px}
+.dir{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;border-top:1px solid var(--rule);padding-top:18px}
+.dir b{display:block;font-family:var(--serif);font-weight:500;font-size:1.05rem;margin-bottom:2px}
+.dir span{color:var(--grey);font-size:.9rem}
+
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+.ref{display:flex;flex-direction:column;gap:8px;min-width:0}
+.shot{height:420px;overflow:auto;border:1px solid var(--rule);background:#fff;border-radius:2px}
+.shot img{display:block;width:100%}
+.ref b{font-family:var(--serif);font-weight:500;font-size:1.05rem}
+.ref span{color:var(--grey);font-size:.86rem}
+.ref em{font-style:normal;color:var(--blue);font-size:.86rem}
+.tag{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ochre)}
+
+.art{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:700px){.art{grid-template-columns:1fr}}
+.art figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.art img{width:100%;aspect-ratio:3/1;object-fit:cover;border:1px solid var(--rule);background:#fff}
+.art figcaption{color:var(--grey);font-size:.86rem}
+.pending{aspect-ratio:3/1;border:1px dashed var(--rule);display:grid;place-items:center;color:var(--soft);font-size:.86rem}
+
+.ty{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start}
+@media (max-width:760px){.ty{grid-template-columns:1fr}}
+.spec{border-top:1px solid var(--rule)}
+.spec div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.spec small{color:var(--soft);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw div{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--grey)}
+.sw i{display:block;height:56px;border:1px solid var(--rule);border-radius:2px}
+
+.lays{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.lay{display:flex;flex-direction:column;gap:10px;min-width:0}
+.lay>b{font-family:var(--serif);font-weight:500;font-size:1.1rem}
+.lay>span{color:var(--grey);font-size:.86rem}
+.mail{background:#fff;border:1px solid var(--rule);padding:22px 20px;font-size:13px;line-height:1.45;display:flex;flex-direction:column;gap:14px}
+.mh{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.mh b{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1.1}
+.mh small{color:var(--grey);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.banner{width:100%;aspect-ratio:3/1;object-fit:cover;display:block}
+.intro{color:#3b3c3f}
+.sh{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--rule);padding-bottom:4px}
+.it{display:grid;grid-template-columns:42px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.it:last-child{border-bottom:0}
+.dt{font-family:var(--serif);text-align:center;line-height:1;border:1px solid var(--rule);padding:4px 0}
+.dt small{display:block;font-family:var(--sans);font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.dt span{font-size:18px}
+.tt{font-family:var(--serif);font-size:15px;line-height:1.25}
+.mt{color:var(--grey);font-size:11.5px}
+.sm{font-size:12px;color:#3b3c3f}
+.lk{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.day{font-family:var(--serif);font-size:14px;margin-top:4px}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.row img{width:44px;height:44px;object-fit:cover}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);border:1px solid var(--rule)}
+.strip div{text-align:center;padding:6px 0 7px;border-right:1px solid var(--rule);font-size:9.5px;color:var(--grey);letter-spacing:.06em;text-transform:uppercase}
+.strip div:last-child{border-right:0}
+.strip b{display:block;font-family:var(--serif);font-weight:400;font-size:16px;color:var(--ink);letter-spacing:0;text-transform:none}
+.strip i{display:block;margin:3px auto 0;width:5px;height:5px;border-radius:50%;background:transparent}
+.strip .on i{background:var(--blue)}
+.one{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:5px 0;border-bottom:1px solid var(--rule);font-size:12px}
+.one span:first-child{color:var(--grey)}
+.ft{color:var(--soft);font-size:10.5px;border-top:1px solid var(--rule);padding-top:8px}
+.note{background:var(--tint);padding:14px 16px;font-size:.9rem;color:#3b3c3f;max-width:70ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="lab">Progress Events · weekly email</div>
+    <h1>Mood board</h1>
+    <p>References to steal from, a first pass at imagery, a type and colour proposal, and three bare-bones layouts. Pick what you like and I'll build the real thing from it.</p>
+  </header>
+
+  <section>
+    <h2>Direction</h2>
+    <p class="lede">From what you said: calm, classy, information-dense. Paper, not screen.</p>
+    <div class="dir">
+      <div><b>Paper white</b><span>Warm off-white ground, no colour blocks. The email should feel like a printed sheet.</span></div>
+      <div><b>One good serif</b><span>Serif for titles, a quiet sans for details. Greys do the hierarchy, not colour.</span></div>
+      <div><b>Coloured sketch art</b><span>Architect's drawings with a light wash: cities, cranes, industry, people building. One image per issue, not one per event.</span></div>
+      <div><b>A list you scroll</b><span>One event per row: date, title, one line, link. Small thumbnails at most.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="lab">References</div>
+    <h2>Newsletters worth copying</h2>
+    <p class="lede">Each box scrolls. The first three are the closest to what you described.</p>
+    <div class="refs">
+      __REFS__
+    </div>
+  </section>
+
+  <section>
+    <div class="lab">Imagery</div>
+    <h2>Coloured sketch, first pass</h2>
+    <p class="lede">Generated with Codex's image model from one shared style prompt: fine ink and graphite, construction lines left in, a light watercolour wash, restrained blues with a touch of ochre, fading into the paper. One would head each issue.</p>
+    <div class="art">
+      __ART__
+    </div>
+  </section>
+
+  <section>
+    <div class="lab">Type and colour</div>
+    <h2>Proposal</h2>
+    <div class="ty">
+      <div class="spec">
+        <div><small>Titles</small><span style="font-family:var(--serif);font-size:1.6rem;line-height:1.15">Newsreader. What's on this week</span></div>
+        <div><small>Event title</small><span style="font-family:var(--serif);font-size:1.1rem">Land Talks × Night Cafe House Party</span></div>
+        <div><small>Details</small><span style="font-size:.9rem;color:var(--grey)">Inter. Sat 16 Jan · 19:00 · Aldgate · £10</span></div>
+        <div><small>Labels</small><span style="font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)">This week · Coming up</span></div>
+        <div><small>Fallback</small><span style="font-size:.86rem;color:var(--grey)">Apple Mail shows the web fonts. Gmail falls back to Georgia and Helvetica, which still look right.</span></div>
+      </div>
+      <div class="sw">
+        <div><i style="background:#fbfaf7"></i>Paper<br>#FBFAF7</div>
+        <div><i style="background:#1e1f21"></i>Ink<br>#1E1F21</div>
+        <div><i style="background:#6e6f73"></i>Grey<br>#6E6F73</div>
+        <div><i style="background:#e7e4de"></i>Rule<br>#E7E4DE</div>
+        <div><i style="background:#2f4a6d"></i>Prussian<br>links</div>
+        <div><i style="background:#b98a3e"></i>Ochre<br>rare accent</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="lab">Layouts</div>
+    <h2>Three bare-bones options</h2>
+    <p class="lede">Same content in each. This week = Sat 12 to Fri 18 Dec, with the salon as the first event. Coming up includes a London Society tour.</p>
+    <div class="lays">
+      __LAYOUTS__
+    </div>
+  </section>
+
+  <p class="note">Not decided yet: the sending platform (Beehiiv or Substack both give clean templates and handle unsubscribes; Luma is still locked), and whether each issue gets a fresh illustration or we keep a small fixed set.</p>
+</div>
