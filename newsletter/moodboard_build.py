@@ -59,8 +59,10 @@ C = f'''<div class="lay"><b>C · Week strip</b><span>A small calendar strip show
 {"".join(f'<div><div class="day">{a} {d}</div><div class="one" style="grid-template-columns:1fr"><span style="color:var(--ink)"><span class="tt" style="font-size:14px">{t}</span> · <span style="color:var(--grey)">{m.split(" · ")[0]}</span></span></div></div>' for a, d, t, m, s, _ in sorted(WEEK, key=lambda w: int(w[1])))}
 <div class="sh">Coming up</div>{soon_rows}{foot}</div></div>'''
 
-LOGOS = [("ladder1", "Stair to the sun"), ("ladder2", "Climbers and a star, one with a set square"), ("ladder3", "Stair becomes a tower being finished"),
-         ("ladder4", "Stair in a gothic arch, with compasses"), ("stair", "The first plain stair"), ("arch", "Bridge arch with the sun inside")]
+LOGOS = [("ladder1", "Stair to the sun"), ("sun2", "Stair to the sun, simplified"), ("sun3", "Stair rising from a city"),
+         ("gate1", "Spiral stair through an arch to the sun"), ("gate2", "Steps through an arch to the sun"),
+         ("arch", "Bridge arch with the sun inside"), ("arch2", "Bridge arch, bolder, like a seal"), ("arch3", "Modern steel arch and sun")]
+LOGOS = [l for l in LOGOS if (art / f"logo_{l[0]}.jpg").exists()]
 logos = "".join(f'<figure><img src="{uri(art / f"logo_{n}.jpg")}" alt=""><div class="sm"><img src="{uri(art / f"logo_{n}.jpg")}" alt="">Progress Events</div><figcaption>{c}</figcaption></figure>' for n, c in LOGOS)
 page = (Path(__file__).with_name("moodboard.tpl.html").read_text()
         .replace("__REFS__", refs).replace("__ART__", arts).replace("__LAYOUTS__", A + B + C).replace("__LOGOS__", logos))
