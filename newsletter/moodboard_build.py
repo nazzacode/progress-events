@@ -21,7 +21,9 @@ REFS = [  # id, name, sender, why, steal, tag
     ("roden", "Roden", "Craig Mod", "Archive page: tiny type, numbers, nothing else.", "Steal: how little is needed.", ""),
 ]
 ART = [("city", "London skyline with cranes and towers going up"), ("industry", "A power station or reactor hall under construction"),
-       ("bridge", "A railway viaduct, half blueprint and half built"), ("salon", "People round a drafting table, cranes through the window")]
+       ("bridge", "A railway viaduct, half blueprint and half built"), ("salon", "People round a drafting table, cranes through the window"),
+       ("station", "A new railway terminus going up"), ("homes", "New terraces and mansion blocks"), ("lab", "Scientists and engineers at work"),
+       ("energy", "Offshore wind, nuclear and pylons"), ("leader", "Statesman and engineer over the plans"), ("westminster", "Westminster at sunrise, skyline rising behind")]
 
 refs = "\n".join(f'''<div class="ref"><div class="shot"><img src="{uri(gal / f"{i}.jpg")}" alt="{html.escape(n)}" loading="lazy"></div>
   {f'<span class="tag">{t}</span>' if t else ''}<b>{html.escape(n)}</b><span>{html.escape(s)}. {html.escape(w)}</span><em>{html.escape(st)}</em></div>'''
@@ -57,7 +59,8 @@ C = f'''<div class="lay"><b>C · Week strip</b><span>A small calendar strip show
 {"".join(f'<div><div class="day">{a} {d}</div><div class="one" style="grid-template-columns:1fr"><span style="color:var(--ink)"><span class="tt" style="font-size:14px">{t}</span> · <span style="color:var(--grey)">{m.split(" · ")[0]}</span></span></div></div>' for a, d, t, m, s, _ in sorted(WEEK, key=lambda w: int(w[1])))}
 <div class="sh">Coming up</div>{soon_rows}{foot}</div></div>'''
 
-LOGOS = [("stair", "Spiral stair, a nod to the Blake avatar"), ("crane", "Tower crane and rising sun"), ("arch", "Bridge arch with the sun inside")]
+LOGOS = [("ladder1", "Stair to the sun"), ("ladder2", "Climbers and a star, one with a set square"), ("ladder3", "Stair becomes a tower being finished"),
+         ("ladder4", "Stair in a gothic arch, with compasses"), ("stair", "The first plain stair"), ("arch", "Bridge arch with the sun inside")]
 logos = "".join(f'<figure><img src="{uri(art / f"logo_{n}.jpg")}" alt=""><div class="sm"><img src="{uri(art / f"logo_{n}.jpg")}" alt="">Progress Events</div><figcaption>{c}</figcaption></figure>' for n, c in LOGOS)
 page = (Path(__file__).with_name("moodboard.tpl.html").read_text()
         .replace("__REFS__", refs).replace("__ART__", arts).replace("__LAYOUTS__", A + B + C).replace("__LOGOS__", logos))

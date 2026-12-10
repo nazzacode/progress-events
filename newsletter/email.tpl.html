@@ -19,8 +19,12 @@ body{background:var(--desk);color:var(--ink);font-family:var(--sans)}
 .mast b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.015em;line-height:1;display:block}
 .mast small{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
 .banner{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;margin:22px 0 4px;mix-blend-mode:multiply}
-.intro{font-size:15px;line-height:1.6;color:#33353a;margin:18px 0 0}
+.intro{font-size:15px;line-height:1.6;color:#33353a;margin:8px 0 0}
 .intro a{color:var(--blue)}
+.hello{font-family:var(--serif);font-size:24px;line-height:1.2;margin:22px 0 0}
+.note{font-size:14px;line-height:1.6;color:#33353a;margin:12px 0 0}
+.note a{color:var(--blue)}
+.ph{border:1px dashed #cfcac0;padding:10px 12px;color:var(--grey)}
 .sh{margin:34px 0 4px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:8px}
 .ev{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
 .ev img{width:76px;height:76px;object-fit:cover;display:block}
@@ -44,13 +48,21 @@ body{background:var(--desk);color:var(--ink);font-family:var(--sans)}
   <article class="mail">
     <div class="mast"><img src="__LOGO__" alt=""><div><b>Progress Events</b><small>No. 1 · Thursday 10 December 2026</small></div></div>
     <img class="banner" src="__BANNER__" alt="Sketch of the London skyline with cranes">
-    <p class="intro">This is the first Progress Events email. Each week I'll send what's on in London for people who want Britain to build again, and what you need to book early. It all comes from the <a href="https://luma.com/progressevents">Progress Events calendar</a>. Know an event or an organisation we're missing? Just reply.</p>
+    <p class="hello">Welcome to Progress Events.</p>
+    <p class="intro">This is a short weekly email for people who want Britain to build again: homes, energy, railways, science, and a state that works. Each week I'll send what's on in London and what you need to book early.</p>
 
     <div class="sh"><span>This week</span><span>12–18 December</span></div>
     __WEEK__
 
     <div class="sh"><span>Coming up</span><span>Book early</span></div>
     __SOON__
+
+    <div class="sh"><span>Where this comes from</span></div>
+    <p class="note">Every six hours we check the calendars and websites of about 40 organisations and add anything on-theme to one <a href="https://luma.com/progressevents">Progress Events calendar</a>. They range from Looking for Growth, the Adam Smith Institute and Works in Progress to Create Streets, Centre for Cities, SoTA and the London Society. The full list is at <a href="https://nazzacode.github.io/friends-of-progress/">Friends of Progress</a>, our directory of who's who.</p>
+    <p class="note">Know an event or an organisation we're missing? Reply to this email, or hit Submit Event on the calendar.</p>
+
+    <div class="sh"><span>Notes</span></div>
+    <p class="note ph">[Nathan: a few lines of chat in your own words. For example what you went to last week, or what you're looking forward to.]</p>
 
     <p class="sign">Hope to see you at one of these.<br>Nathan</p>
     <div class="foot">
