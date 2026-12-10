@@ -1,0 +1,61 @@
+<meta charset="utf-8">
+<title>Progress Events No. 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: layout B ("Luma digest") at real email width: masthead, sketch banner, intro, this-week rows with covers, coming-up rows, footer */
+:root{
+  --desk:#efede8; --paper:#fbfaf7; --ink:#1e1f21; --grey:#6e6f73; --soft:#a3a29d; --rule:#e7e4de; --blue:#2f4a6d;
+  --serif:"Newsreader",Georgia,serif; --sans:"Inter",Helvetica,Arial,sans-serif; color-scheme:light;
+}
+body{background:var(--desk);color:var(--ink);font-family:var(--sans)}
+.desk{padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.meta{max-width:600px;margin:0 auto 10px;font-size:12.5px;color:var(--grey);display:flex;flex-direction:column;gap:2px}
+.meta b{color:var(--ink);font-weight:500}
+.mail{max-width:600px;margin:0 auto;background:var(--paper);padding:36px 40px 28px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+@media (max-width:520px){.mail{padding:24px 18px 20px}}
+.mast{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+.mast img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply}
+.mast b{font-family:var(--serif);font-weight:400;font-size:30px;letter-spacing:-.015em;line-height:1;display:block}
+.mast small{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+.banner{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;margin:22px 0 4px;mix-blend-mode:multiply}
+.intro{font-size:15px;line-height:1.6;color:#33353a;margin:18px 0 0}
+.intro a{color:var(--blue)}
+.sh{margin:34px 0 4px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding-bottom:8px}
+.ev{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit}
+.ev img{width:76px;height:76px;object-fit:cover;display:block}
+.when{font-size:11.5px;color:var(--grey);letter-spacing:.02em}
+.ttl{font-family:var(--serif);font-size:19px;line-height:1.22;margin:2px 0 3px}
+.who{font-size:12.5px;color:var(--grey)}
+.sum{font-size:13.5px;color:#33353a;margin-top:5px;line-height:1.45}
+.go{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);white-space:nowrap;padding-top:2px}
+.up{display:grid;grid-template-columns:62px 1fr auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;align-items:baseline}
+.up .d{font-size:12px;color:var(--grey)}
+.up .ttl{font-size:16px;margin:0}
+.up .sum{margin-top:2px;font-size:12.5px;color:var(--grey)}
+@media (max-width:460px){.ev{grid-template-columns:60px 1fr}.ev img{width:60px;height:60px}.ev .go,.up .go{display:none}.up{grid-template-columns:54px 1fr}}
+.sign{font-family:var(--serif);font-size:16px;margin:28px 0 0;line-height:1.5}
+.foot{margin-top:28px;padding-top:12px;border-top:1px solid var(--rule);font-size:11.5px;color:var(--soft);line-height:1.7}
+.foot a{color:var(--grey)}
+</style>
+
+<div class="desk">
+  <div class="meta"><span><b>From</b> Nathan, Progress Events</span><span><b>Subject</b> __SUBJECT__</span></div>
+  <article class="mail">
+    <div class="mast"><img src="__LOGO__" alt=""><div><b>Progress Events</b><small>No. 1 · Thursday 10 December 2026</small></div></div>
+    <img class="banner" src="__BANNER__" alt="Sketch of the London skyline with cranes">
+    <p class="intro">This is the first Progress Events email. Each week I'll send what's on in London for people who want Britain to build again, and what you need to book early. It all comes from the <a href="https://luma.com/progressevents">Progress Events calendar</a>. Know an event or an organisation we're missing? Just reply.</p>
+
+    <div class="sh"><span>This week</span><span>12–18 December</span></div>
+    __WEEK__
+
+    <div class="sh"><span>Coming up</span><span>Book early</span></div>
+    __SOON__
+
+    <p class="sign">Hope to see you at one of these.<br>Nathan</p>
+    <div class="foot">
+      <a href="https://luma.com/progressevents">Full calendar</a> · <a href="https://luma.com/progressevents">Submit an event</a> · <a href="https://nazzacode.github.io/friends-of-progress/">Who runs these events</a><br>
+      You're getting this because you follow Progress Events on Luma. <a href="#unsubscribe">Unsubscribe</a>
+    </div>
+  </article>
+</div>

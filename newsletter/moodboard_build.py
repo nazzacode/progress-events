@@ -57,7 +57,9 @@ C = f'''<div class="lay"><b>C · Week strip</b><span>A small calendar strip show
 {"".join(f'<div><div class="day">{a} {d}</div><div class="one" style="grid-template-columns:1fr"><span style="color:var(--ink)"><span class="tt" style="font-size:14px">{t}</span> · <span style="color:var(--grey)">{m.split(" · ")[0]}</span></span></div></div>' for a, d, t, m, s, _ in sorted(WEEK, key=lambda w: int(w[1])))}
 <div class="sh">Coming up</div>{soon_rows}{foot}</div></div>'''
 
+LOGOS = [("stair", "Spiral stair, a nod to the Blake avatar"), ("crane", "Tower crane and rising sun"), ("arch", "Bridge arch with the sun inside")]
+logos = "".join(f'<figure><img src="{uri(art / f"logo_{n}.jpg")}" alt=""><div class="sm"><img src="{uri(art / f"logo_{n}.jpg")}" alt="">Progress Events</div><figcaption>{c}</figcaption></figure>' for n, c in LOGOS)
 page = (Path(__file__).with_name("moodboard.tpl.html").read_text()
-        .replace("__REFS__", refs).replace("__ART__", arts).replace("__LAYOUTS__", A + B + C))
+        .replace("__REFS__", refs).replace("__ART__", arts).replace("__LAYOUTS__", A + B + C).replace("__LOGOS__", logos))
 out.write_text(page)
 print(out, f"{len(page)//1024} KB")

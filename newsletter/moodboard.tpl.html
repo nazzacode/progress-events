@@ -21,9 +21,9 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 4px}
 .dir b{display:block;font-family:var(--serif);font-weight:500;font-size:1.05rem;margin-bottom:2px}
 .dir span{color:var(--grey);font-size:.9rem}
 
-.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+.refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:32px}
 .ref{display:flex;flex-direction:column;gap:8px;min-width:0}
-.shot{height:420px;overflow:auto;border:1px solid var(--rule);background:#fff;border-radius:2px}
+.shot{height:640px;overflow:auto;border:1px solid var(--rule);background:#fff;border-radius:2px}
 .shot img{display:block;width:100%}
 .ref b{font-family:var(--serif);font-weight:500;font-size:1.05rem}
 .ref span{color:var(--grey);font-size:.86rem}
@@ -37,6 +37,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 4px}
 .art figcaption{color:var(--grey);font-size:.86rem}
 .pending{aspect-ratio:3/1;border:1px dashed var(--rule);display:grid;place-items:center;color:var(--soft);font-size:.86rem}
 
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.logos figure{margin:0;display:flex;flex-direction:column;gap:8px;align-items:center}.logos img{width:100%;max-width:220px;aspect-ratio:1/1;object-fit:contain;mix-blend-mode:multiply}.logos .sm{display:flex;gap:10px;align-items:center;font-family:var(--serif);font-size:1.15rem}.logos .sm img{width:32px}.logos figcaption{color:var(--grey);font-size:.86rem}
 .ty{display:grid;grid-template-columns:1.3fr 1fr;gap:36px;align-items:start}
 @media (max-width:760px){.ty{grid-template-columns:1fr}}
 .spec{border-top:1px solid var(--rule)}
@@ -46,11 +47,11 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 4px}
 .sw div{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--grey)}
 .sw i{display:block;height:56px;border:1px solid var(--rule);border-radius:2px}
 
-.lays{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.lays{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:30px}
 .lay{display:flex;flex-direction:column;gap:10px;min-width:0}
 .lay>b{font-family:var(--serif);font-weight:500;font-size:1.1rem}
 .lay>span{color:var(--grey);font-size:.86rem}
-.mail{background:#fff;border:1px solid var(--rule);padding:22px 20px;font-size:13px;line-height:1.45;display:flex;flex-direction:column;gap:14px}
+.mail{background:#fff;border:1px solid var(--rule);padding:26px 24px;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:14px}
 .mh{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--ink);padding-bottom:8px}
 .mh b{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1.1}
 .mh small{color:var(--grey);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
@@ -118,6 +119,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 4px}
   </section>
 
   <section>
+    <div class="lab">Logo</div>
+    <h2>Three marks</h2>
+    <p class="lede">Same sketch style, drawn to read at small sizes. The arch is in the email for now.</p>
+    <div class="logos">__LOGOS__</div>
+  </section>
+
+  <section>
     <div class="lab">Type and colour</div>
     <h2>Proposal</h2>
     <div class="ty">
@@ -148,5 +156,5 @@ h2{font-family:var(--serif);font-weight:400;font-size:1.6rem;margin:0 0 4px}
     </div>
   </section>
 
-  <p class="note">Not decided yet: the sending platform (Beehiiv or Substack both give clean templates and handle unsubscribes; Luma is still locked), and whether each issue gets a fresh illustration or we keep a small fixed set.</p>
+  <p class="note">You picked B. The full-size version is the Issue 1 page. Not decided yet: the sending platform (Beehiiv or Substack both give clean templates and handle unsubscribes; Luma is still locked), and whether each issue gets a fresh illustration or we keep a small fixed set.</p>
 </div>
