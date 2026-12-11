@@ -44,7 +44,7 @@ body = f'''<div style="background:#efede8;padding:24px 8px"><table align="center
 <tr><td style="padding-bottom:12px;border-bottom:1px solid {INK}"><table width="100%" cellpadding="0" cellspacing="0"><tr>
 <td width="22" valign="bottom" style="padding-right:8px"><img src="{cid(HERE / "img/logo.png")}" height="34" alt="" style="display:block;border:0;height:34px;width:auto"></td>
 <td valign="bottom" style="font:30px/1 {SERIF};color:{INK}">Progress Events</td>
-<td valign="bottom" align="right" style="font:10.5px {SANS};letter-spacing:1.5px;text-transform:uppercase;color:{GREY};padding-bottom:3px">No. 1 &middot; 10 December 2026</td></tr></table></td></tr>
+<td valign="bottom" align="right" style="font:10.5px {SANS};letter-spacing:1.5px;text-transform:uppercase;color:{GREY};padding-bottom:3px">No. 1 &middot; 11 December 2026</td></tr></table></td></tr>
 <tr><td style="padding:22px 0 0"><img src="{cid(HERE / "img/banner.jpg")}" width="528" alt="Sketch of the London skyline with cranes" style="display:block;width:100%;height:auto;border:0"></td></tr>
 <tr><td style="padding:18px 0 0;font:15px/1.6 {SANS};color:#33353a">Welcome to the first issue of the Progress Events email. Each week I hand-pick a few of the most interesting progress and growth events from the <a href="https://luma.com/progressevents" style="color:{BLUE}">Progress Events calendar</a>, mainly in London, and highlight anything to book early. We've got a good set this week, starting with our very own Christmas drinks on a boat.</td></tr>
 {sh("This week", "12&ndash;18 December") + "".join(map(week, wk)) if wk else ""}
